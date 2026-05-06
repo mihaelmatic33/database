@@ -1,0 +1,37 @@
+<h2>Auti</h2>
+
+<table>
+  <tr>
+    <th (click)="sort('brand')" class="sortable">
+      Brand <span class="sort-icon">{{ sortColumn === 'brand' ? (sortDir === 'asc' ? '▲' : '▼') : '⇅' }}</span>
+    </th>
+    <th (click)="sort('model')" class="sortable">
+      Model <span class="sort-icon">{{ sortColumn === 'model' ? (sortDir === 'asc' ? '▲' : '▼') : '⇅' }}</span>
+    </th>
+    <th (click)="sort('year')" class="sortable">
+      Year <span class="sort-icon">{{ sortColumn === 'year' ? (sortDir === 'asc' ? '▲' : '▼') : '⇅' }}</span>
+    </th>
+  </tr>
+
+  @for (a of pagedAuti; track a.id) {
+    <tr>
+      <td>{{ a.brand }}</td>
+      <td>{{ a.model }}</td>
+      <td>{{ a.year }}</td>
+    </tr>
+  }
+</table>
+
+@if (auti.length > 0) {
+  <div class="pagination">
+    <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1">‹</button>
+
+    @for (page of pages; track page) {
+      <button (click)="goToPage(page)" [class.active]="page === currentPage">{{ page }}</button>
+    }
+
+    <button (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages">›</button>
+  </div>
+
+  <p class="page-info">Page {{ currentPage }} of {{ totalPages }} ({{ auti.length }} total)</p>
+}
